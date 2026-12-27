@@ -1,12 +1,18 @@
 # Slendytubbies III Multiplayer
 
-**[Download latest version](https://github.com/yeroi/Slendytubbies-3-Multiplayer-PS3/releases/latest)** · [Changelog](CHANGELOG.md)
+<!-- sl-downloads -->
+## Download latest version · v1.0.0
+
+**[PC · Windows x64 (ZIP)](https://github.com/yeroi/Slendytubbies-3-Multiplayer-PS3/releases/download/v1.0.0/Slendytubbies-3-Multiplayer-PS3-v1.0.0-Win64.zip)**  |  **PS3 · Signed PKG** — Pending upload
+
+[All release files](https://github.com/yeroi/Slendytubbies-3-Multiplayer-PS3/releases/latest) · [Changelog](CHANGELOG.md)
+<!-- /sl-downloads -->
 
 Community project for PlayStation 3 and Windows x64. This is an experimental port, not an official release.
 
 ## Play
 
-Choose **Win64.zip** in Releases and extract the entire folder before launching the executable. The **Unity-PS3.pkg** asset is the Unity export. A separately signed package, if available, is listed separately. Installing the same title ID can replace an existing installation. Console startup and cross-platform play still need verification.
+Extract the entire Windows ZIP before launching the game. On PS3, installing a package with the same title ID may replace an existing installation. Console startup and cross-platform play still need verification.
 
 ## Open in Unity
 
