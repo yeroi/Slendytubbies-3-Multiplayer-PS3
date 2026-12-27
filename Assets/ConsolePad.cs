@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 // PS3 Player input mapping from the Unity 5.4 controller manual.
 public static class ConsolePad

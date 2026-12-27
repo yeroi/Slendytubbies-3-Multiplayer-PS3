@@ -1,8 +1,7 @@
-# Historial de cambios
+# Changelog
 
 ## 1.0.0 · 2026-12-27
 
-- Selector de mapas y modo de recogida local con cooperativo por LAN.
-- Controles de mando para la selección y la pausa.
-- Versión experimental. Algunos mapas presentan fallos de geometría y materiales.
-- Iconos de DualShock 3 en las indicaciones del mando.
+- Local map selection and LAN collection mode. Some maps still have incomplete geometry and materials.
+- Added DualShock 3 prompts.
+- First Windows x64 and PlayStation 3 release.

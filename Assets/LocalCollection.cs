@@ -1,4 +1,4 @@
-﻿using ApocalypseLAN;
+using ApocalypseLAN;
  using UnityEngine;
 using UnityEngine.SceneManagement;
 using System.Collections.Generic;

@@ -1,21 +1,24 @@
 # Slendytubbies III Multiplayer
 
-Versión experimental para PS3 y Windows de 64 bits. Proyecto de la comunidad sin afiliación oficial.
+**[Download latest version](https://github.com/yeroi/Slendytubbies-3-Multiplayer-PS3/releases/latest)** · [Changelog](CHANGELOG.md)
 
-[Descargar v1.0.0](https://github.com/yeroi/Slendytubbies-3-Multiplayer-PS3/releases/tag/v1.0.0) · [Historial de cambios](CHANGELOG.md)
+Community project for PlayStation 3 and Windows x64. This is an experimental port, not an official release.
 
-## Contenido
+## Play
 
-Código de juego y de integración de esta edición, herramientas de compilación e iconos. Es una distribución de código para integrar en el proyecto de Unity correspondiente. El repositorio por sí solo no contiene los mapas, escenas, modelos, música, bibliotecas externas ni el SDK de consola.
+Choose **Win64.zip** in Releases and extract the entire folder before launching the executable. The **Unity-PS3.pkg** asset is the Unity export. A separately signed package, if available, is listed separately. Installing the same title ID can replace an existing installation. Console startup and cross-platform play still need verification.
 
-1. Abre tu proyecto de esta edición con Unity 5.4.0b3 y haz una copia de seguridad.
-2. Integra los archivos de `Assets` conservando los archivos `.meta` y las dependencias de tu proyecto.
-3. Comprueba el orden de las escenas en Build Settings. Los métodos de exportación están en `Assets/Editor`. PS3 requiere un entorno de desarrollo compatible.
+## Open in Unity
 
-## Partidas
+1. Download **Source code (zip)** from the release or clone the repository.
+2. Extract it and open the directory containing **Assets** and **ProjectSettings** with Unity **5.4.0b3**. Let Unity rebuild its Library on the first launch.
+3. In Build Settings, open the first enabled scene and switch to the Windows standalone target for local play. Preserve the scene order and the included .meta files.
+4. PS3 builds require your own compatible platform module, SDK and local packaging configuration. Place your own DLCconfig.txt under Assets/PS3 Submission Package before exporting. Build output, temporary data and local credentials are excluded from the project.
 
-El modo cooperativo de esta edición usa la red local. Abre el panel LAN con SELECT o F8. Conecta los dos equipos a la misma red y usa la misma versión.
+### Local multiplayer
 
-## Créditos
+Press SELECT or F8 to open the LAN panel. Use the same edition and version on both devices on the same local network.
 
-Slendytubbies pertenece a sus respectivos titulares. Los iconos proceden de [Gamepad Prompt Asset Pack](https://github.com/AL2009man/Gamepad-Prompt-Asset-Pack), de Al. Lopez. Su licencia MIT figura en [DS3-LICENSE.txt](Assets/DS3-LICENSE.txt) y corresponde únicamente a los iconos.
+## Credits
+
+Slendytubbies belongs to its respective owners. Controller prompts come from [Gamepad Prompt Asset Pack](https://github.com/AL2009man/Gamepad-Prompt-Asset-Pack) by Al. Lopez. The [MIT license](Assets/DS3-LICENSE.txt) applies to the icons only.
