@@ -2,7 +2,7 @@
 
 Versión experimental para PS3 y Windows de 64 bits. Proyecto de la comunidad sin afiliación oficial.
 
-[Descargar v1.0.0](https://github.com/yeroi/SL3-Multiplayer-PS3/releases/tag/v1.0.0) · [Historial de cambios](CHANGELOG.md)
+[Descargar v1.0.0](https://github.com/yeroi/Slendytubbies-3-Multiplayer-PS3/releases/tag/v1.0.0) · [Historial de cambios](CHANGELOG.md)
 
 ## Contenido
 
