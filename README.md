@@ -3,7 +3,7 @@
 <!-- sl-downloads -->
 ## Download latest version · v1.0.0
 
-**[PC · Windows x64 (ZIP)](https://github.com/yeroi/Slendytubbies-3-Multiplayer-PS3/releases/download/v1.0.0/Slendytubbies-3-Multiplayer-PS3-v1.0.0-Win64.zip)**  |  **PS3 · Signed PKG** — Pending upload
+**[PC · Windows x64 (ZIP)](https://github.com/yeroi/Slendytubbies-3-Multiplayer-PS3/releases/download/v1.0.0/Slendytubbies-3-Multiplayer-PS3-v1.0.0-Win64.zip)**  |  **[PS3 · Signed PKG](https://github.com/yeroi/Slendytubbies-3-Multiplayer-PS3/releases/download/v1.0.0/Slendytubbies-3-Multiplayer-PS3-v1.0.0-Unity-PS3_SIGNED.pkg)**
 
 [All release files](https://github.com/yeroi/Slendytubbies-3-Multiplayer-PS3/releases/latest) · [Changelog](CHANGELOG.md)
 <!-- /sl-downloads -->
