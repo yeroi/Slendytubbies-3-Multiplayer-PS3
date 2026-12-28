@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using System.IO;
@@ -20,6 +20,7 @@ public static class Port3Build {
  }
  }
  public static void PS3(){
+ PlayerSettings.bundleVersion="1.0.2";
  var so=new SerializedObject(AssetDatabase.LoadAllAssetsAtPath("ProjectSettings/ProjectSettings.asset")[0]);
  so.FindProperty("ps3DLCConfigPath").stringValue="DLCconfig.txt";
  so.ApplyModifiedProperties();AssetDatabase.SaveAssets();
