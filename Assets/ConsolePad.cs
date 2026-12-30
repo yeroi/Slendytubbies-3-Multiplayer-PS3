@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 
 // PS3 Player input mapping from the Unity 5.4 controller manual.
 public static class ConsolePad
@@ -12,18 +12,18 @@ public static class ConsolePad
     public static bool Accept {get{return Input.GetKeyDown(KeyCode.Joystick1Button0)||Input.GetKeyDown(KeyCode.Return);}}
     public static bool Back {get{return Input.GetKeyDown(KeyCode.Joystick1Button1)||Input.GetKeyDown(KeyCode.Backspace);}}
     public static bool Start {get{return Input.GetKeyDown(KeyCode.Joystick1Button7)||Input.GetKeyDown(KeyCode.F1);}}
-    public static bool Run {get{return !Blocked && (Input.GetKey(KeyCode.Joystick1Button4)||Input.GetKey(KeyCode.Joystick1Button8));}}
-    public static bool Crouch {get{return !Blocked && Input.GetKey(KeyCode.Joystick1Button1);}}
-    public static bool Flash {get{return !Blocked && (Input.GetKeyDown(KeyCode.Joystick1Button5)||Input.GetKeyDown(KeyCode.Joystick1Button3));}}
-    public static bool Vision {get{return !Blocked && Input.GetKeyDown(KeyCode.Joystick1Button2);}}
-    public static bool ChangeView {get{return !Blocked && (Input.GetKeyDown(KeyCode.Joystick1Button9)||Input.GetKeyDown(KeyCode.V));}}
-    public static bool MapDown {get{return !Blocked && Input.GetKeyDown(KeyCode.Joystick1Button6);}}
+    public static bool Run {get{return !Blocked && !PadPointer.Active && (Input.GetKey(KeyCode.Joystick1Button4)||Input.GetKey(KeyCode.Joystick1Button8));}}
+    public static bool Crouch {get{return !Blocked && !PadPointer.Active && Input.GetKey(KeyCode.Joystick1Button1);}}
+    public static bool Flash {get{return !Blocked && !PadPointer.Active && (Input.GetKeyDown(KeyCode.Joystick1Button5)||Input.GetKeyDown(KeyCode.Joystick1Button3));}}
+    public static bool Vision {get{return !Blocked && !PadPointer.Active && Input.GetKeyDown(KeyCode.Joystick1Button2);}}
+    public static bool ChangeView {get{return !Blocked && !PadPointer.Active && (Input.GetKeyDown(KeyCode.Joystick1Button9)||Input.GetKeyDown(KeyCode.V));}}
+    public static bool MapDown {get{return !Blocked && !PadPointer.Active && Input.GetKeyDown(KeyCode.Joystick1Button6);}}
     public static bool MapUp {get{return Input.GetKeyUp(KeyCode.Joystick1Button6);}}
     // A circular dead zone preserves diagonals. Ease in near the centre, then
     // reach full speed before the stick hits the outer edge.
     public static Vector2 LookStep(Vector2 stick,float dt,ref Vector2 speed){
         float radius=stick.magnitude;
-        if(Blocked || dt<=0 || radius<=.17f){speed=Vector2.zero;return Vector2.zero;}
+        if(Blocked || PadPointer.Active || dt<=0 || radius<=.17f){speed=Vector2.zero;return Vector2.zero;}
         float travel=Mathf.Clamp01((radius-.17f)/.80f);
         Vector2 target=stick*(travel*(.35f+.65f*travel)/radius);
         dt=Mathf.Min(dt,.06667f);
@@ -40,7 +40,7 @@ public static class ConsolePad
     public static void ResetLook(){lookRate=lookDelta=Vector2.zero;lookFrame=Time.frameCount;}
     public static Vector2 Look {
         get {
-            if(Blocked)return Vector2.zero;
+            if(Blocked || PadPointer.Active)return Vector2.zero;
             if(lookFrame!=Time.frameCount){
                 lookFrame=Time.frameCount;
                 lookDelta=LookStep(new Vector2(Input.GetAxisRaw("PadLookX"),Input.GetAxisRaw("PadLookY")),Time.deltaTime,ref lookRate);

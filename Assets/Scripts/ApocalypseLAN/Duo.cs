@@ -87,14 +87,14 @@ public class Duo {
     bool Row(int id,int y,string text){
         var old=GUI.backgroundColor;
         if(focus==id)GUI.backgroundColor=new Color(.32f,.92f,.78f);
-        bool hit=GUI.Button(new Rect(24,y,390,36),(id==focus?">   ":"")+text);
+        bool hit=PadPointer.Button(new Rect(24,y,390,36),(id==focus?">   ":"")+text);
         GUI.backgroundColor=old;return hit;
     }
     public void Draw(string title,string detail){
         GUI.depth=-30000;
         if(!open){
             Rect launch=new Rect(Screen.width-241,12,228,36);
-            if(GUI.Button(launch,"")) Show(true);
+            if(PadPointer.Button(launch,"")) Show(true);
             DS3Hints.Row(launch,Online?"Select:2 / 2   ·   LAN   /   F8":"Select:CO-OP LAN   /   F8",14);
             return;
         }

@@ -285,7 +285,7 @@ public sealed class LocalCollection : MonoBehaviour {
     }
     bool Row(string s,int y,bool on){
         Block(74,y,456,44,on?new Color(.65f,.055f,.065f):new Color(.025f,.03f,.043f,.91f));
-        return GUI.Button(new Rect(92,y,428,44),s,button);
+        return PadPointer.Button(new Rect(92,y,428,44),s,button);
     }
     void OnGUI(){
         if(text==null){text=Style(23,true);small=Style(16,false);title=Style(38,true);button=Style(18,false);}
