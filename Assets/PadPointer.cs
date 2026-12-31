@@ -4,7 +4,9 @@ using UnityEngine.EventSystems;
 public sealed class PadPointer : MonoBehaviour {
     public static bool Active {get;private set;}
     static Vector2 pos;
-    static int clicks, lastClick=-1;
+    static int lastClick=-1;
+    static bool pending;
+    static float clickTime;
     float lastSelect=-10;
     int count;
     bool down;
@@ -35,10 +37,15 @@ public sealed class PadPointer : MonoBehaviour {
         if(Mathf.Abs(y)>.16f)pos.y-=y*650*dt;
         pos.x=Mathf.Clamp(pos.x,0,Screen.width-1);
         pos.y=Mathf.Clamp(pos.y,0,Screen.height-1);
-        down=Input.GetKeyDown(KeyCode.Joystick1Button8)||Input.GetKeyDown(KeyCode.Joystick1Button9);
-        if(down){clicks=Time.frameCount;Dispatch();}
+        down=TriggerDown();
+        if(pending && Time.realtimeSinceStartup-clickTime>.25f)pending=false;
+        if(down){pending=true;clickTime=Time.realtimeSinceStartup;Dispatch();}
     }
-    void Dispatch(){
+    public static bool TriggerDown(){
+        return Input.GetKeyDown(KeyCode.Joystick1Button8)||Input.GetKeyDown(KeyCode.Joystick1Button9)
+            ||Input.GetKeyDown(KeyCode.JoystickButton8)||Input.GetKeyDown(KeyCode.JoystickButton9);
+    }
+    static void Dispatch(){
         var es=EventSystem.current;if(!es)return;
         var data=new PointerEventData(es);
         data.position=new Vector2(pos.x,Screen.height-pos.y);
@@ -47,19 +54,29 @@ public sealed class PadPointer : MonoBehaviour {
         es.RaycastAll(data,hits);
         if(hits.Count==0)return;
         var target=hits[0].gameObject;
+        data.pointerCurrentRaycast=hits[0];
+        data.eligibleForClick=true;data.clickCount=1;data.clickTime=Time.unscaledTime;
         var handler=ExecuteEvents.ExecuteHierarchy(target,data,ExecuteEvents.pointerDownHandler);
         var click=ExecuteEvents.GetEventHandler<IPointerClickHandler>(target);
         if(handler)ExecuteEvents.Execute(handler,data,ExecuteEvents.pointerUpHandler);
         if(click)ExecuteEvents.Execute(click,data,ExecuteEvents.pointerClickHandler);
-        if(handler)lastClick=Time.frameCount;
+        if(click){lastClick=Time.frameCount;pending=false;}
     }
+#if UNITY_EDITOR
+    // Exercise the same raycast and click path in the editor play test.
+    public static bool TestClick(Vector2 screenPoint){
+        pos=new Vector2(screenPoint.x,Screen.height-screenPoint.y);
+        pending=true;clickTime=Time.realtimeSinceStartup;
+        Dispatch();return !pending;
+    }
+#endif
     static bool Hit(Rect rect){
         if(!Active||Event.current==null||Event.current.type!=EventType.Repaint||
-            clicks!=Time.frameCount||lastClick==Time.frameCount||!GUI.enabled)return false;
+            !pending||lastClick==Time.frameCount||!GUI.enabled)return false;
         Vector2 a=GUIUtility.GUIToScreenPoint(new Vector2(rect.xMin,rect.yMin));
         Vector2 b=GUIUtility.GUIToScreenPoint(new Vector2(rect.xMax,rect.yMax));
         if(pos.x<Mathf.Min(a.x,b.x)||pos.x>Mathf.Max(a.x,b.x)||pos.y<Mathf.Min(a.y,b.y)||pos.y>Mathf.Max(a.y,b.y))return false;
-        lastClick=Time.frameCount;return true;
+        lastClick=Time.frameCount;pending=false;return true;
     }
     public static bool Button(Rect r,string s){return GUI.Button(r,s)||Hit(r);}
     public static bool Button(Rect r,Texture s){return GUI.Button(r,s)||Hit(r);}
